@@ -1,0 +1,38 @@
+class Solution {
+    public double medianOf2(int a[], int b[]) {
+        // Code Here
+        int j=0;
+        int k=0;
+        int i;
+        int[] c=new int[a.length+b.length];
+        for(i=0;i<a.length+b.length;i++){
+            if(j!=a.length && k!= b.length){
+                if(a[j]<b[k]){
+                    c[i]=a[j++];
+            }
+            else{
+                c[i]=b[k++];
+            }
+        }
+            else{
+                break;
+            }
+        }
+        while(j<a.length){
+            c[i++]=a[j++];
+        }
+        while(k<b.length){
+            c[i++]=b[k++];
+        }
+        if(c.length%2==0){
+            double sum=c[c.length/2]+c[(c.length/2)-1];
+            return sum/2;
+        }
+        else{
+            double sum=c[(c.length/2)];
+            return sum;
+        }
+        
+        
+    }
+}
